@@ -9,7 +9,7 @@ Other Lovingcool/OEM displays on the same vendor ID (`5131`) may use different p
 
 ## Install
 
-    git clone this repo && cd lovingcool-aio-linux && ./install.sh
+    git clone https://github.com/lonesheldon/lovingcool-aio-linux && cd lovingcool-aio-linux && ./install.sh
 
 This installs `aio_live.py` to `/usr/local/lib/aio-display/` and a hardened systemd service
 (`aio-display`) that starts at boot, restarts on failure and survives replugging the device.
