@@ -1,0 +1,28 @@
+[Unit]
+StartLimitIntervalSec=0
+Description=Lovingcool AIO pump-head display feed (5131:200b)
+After=local-fs.target sysinit.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -I -u /usr/local/lib/aio-display/aio_live.py --go
+Restart=always
+RestartSec=3
+Nice=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateNetwork=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+CapabilityBoundingSet=CAP_DAC_OVERRIDE CAP_DAC_READ_SEARCH
+DevicePolicy=closed
+DeviceAllow=char-hidraw rw
+SystemCallFilter=@system-service
+
+[Install]
+WantedBy=multi-user.target
