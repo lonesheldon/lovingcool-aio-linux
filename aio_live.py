@@ -58,7 +58,7 @@ print("hid node:", node, "| temp src:", TEMP, "| power src:", POW)
 if test: print("TEST values: 41C 12% 65W 4200MHz mode", mode)
 print("example packet:", build(41.5, 12.0, 65.0, 4200, 34.0, mode).hex())
 if not go: sys.exit("dry run (add --go)")
-if not node: sys.exit("display not found")
+if not node: sys.exit("display not found, retrying")
 fd = os.open(node, os.O_WRONLY)
 c0 = cpu_stat(); e0 = None; t0 = time.time()
 if POW:
@@ -89,7 +89,7 @@ try:
                     try: fd = os.open(node, os.O_WRONLY); break
                     except OSError: pass
         n += 1
-        if n % 25 == 1: print("sent", n, "| temp %.1f util %.1f power %.1f mhz %d mem %.1f" % vals, flush=True)
+        if n % 1500 == 1: print("sent", n, "| temp %.1f util %.1f power %.1f mhz %d mem %.1f" % vals, flush=True)
 except KeyboardInterrupt:
     pass
 os.close(fd); print("stopped after", n, "packets")
